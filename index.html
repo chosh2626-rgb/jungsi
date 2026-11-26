@@ -22,6 +22,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 .strip{background:#1240e0;color:#fff;padding:18px max(4vw,16px) 16px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
 .strip h1{font-size:clamp(26px,3.4vw,38px)}
+.maker{display:block;font-size:14px;font-weight:500;opacity:.9;margin-bottom:4px}
 .strip p{margin:0;font-size:14px;opacity:.9}
 .wrap{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px) 48px}
 .first{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
@@ -99,7 +100,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 </style>
 </head>
 <body>
-<header class="strip"><h1>수능 입시 상담</h1><p id="srcline">2027학년도 수능 지원참고표 기반 · 데이터 불러오는 중…</p></header>
+<header class="strip"><div><span class="maker">제작자: 초은고</span><h1>수능 입시 상담</h1></div><p id="srcline">2027학년도 수능 지원참고표 기반 · 데이터 불러오는 중…</p></header>
 <main class="wrap">
 <div class="first">
 <form class="panel inp" id="frm" autocomplete="off">
@@ -392,7 +393,7 @@ h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:16px 0 6px;border-bott
 .b{font-weight:700}.b0{color:#0b6e4f}.b1{color:#1240e0}.b2{color:#b45309}.b3{color:#c8371e}.adv{white-space:pre-wrap;border:1px solid #bbb;padding:8px;line-height:1.65}.note{color:#555;font-size:10.5px;margin-top:10px}
 .bar{margin:10px 0}@media print{.bar{display:none}}button{font:inherit;padding:6px 14px}
 </style></head><body><div class="bar"><button onclick="print()">인쇄하기</button></div>
-<h1>${esc(name)} 입시 상담 리포트</h1><div class="meta">상담일 ${today} · 2027학년도 수능 지원참고표 기준 · 조건: ${esc(filt)}</div>
+<h1>${esc(name)} 입시 상담 리포트</h1><div class="meta">제작자: 초은고 · 상담일 ${today} · 2027학년도 수능 지원참고표 기준 · 조건: ${esc(filt)}</div>
 <h2>수능 성적</h2><table><thead><tr><th>영역</th><th>선택과목</th><th class="n">원점수</th><th class="n">표준점수</th><th class="n">백분위</th><th>등급</th></tr></thead><tbody>${subj.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${esc(r[3])}</td><td class="n">${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join('')}</tbody></table>
 ${est.length?`<p class="note">${est.map(esc).join('<br>')}</p>`:''}
 <h2>상담 의견</h2><div class="adv">${esc(ready?advise(ctx):'성적이 입력되지 않았습니다.')}</div>
